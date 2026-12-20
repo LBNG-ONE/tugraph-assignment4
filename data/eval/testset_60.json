@@ -1,0 +1,362 @@
+[
+ {
+  "id": "Q001",
+  "kind": "single",
+  "question": "CVE-2024-0193 的 CVSS 分数是多少？",
+  "gold": "MATCH (v:Vulnerability {id:'CVE-2024-0193'}) RETURN v.cvss_score AS cvss_score"
+ },
+ {
+  "id": "Q002",
+  "kind": "single",
+  "question": "CVE-2024-0193 的严重等级是什么？",
+  "gold": "MATCH (v:Vulnerability {id:'CVE-2024-0193'}) RETURN v.cvss_severity AS severity"
+ },
+ {
+  "id": "Q003",
+  "kind": "single",
+  "question": "CVE-2024-0193 属于哪个 CWE 弱点？",
+  "gold": "MATCH (v:Vulnerability {id:'CVE-2024-0193'})-[:HAS_WEAKNESS]->(w:Weakness) RETURN w.id AS cwe"
+ },
+ {
+  "id": "Q004",
+  "kind": "single",
+  "question": "CVE-2024-0193 的 CVSS 向量字符串是什么？",
+  "gold": "MATCH (v:Vulnerability {id:'CVE-2024-0193'}) RETURN v.cvss_vector AS vector"
+ },
+ {
+  "id": "Q005",
+  "kind": "single",
+  "question": "CVE-2024-11186 的 CVSS 分数是多少？",
+  "gold": "MATCH (v:Vulnerability {id:'CVE-2024-11186'}) RETURN v.cvss_score AS cvss_score"
+ },
+ {
+  "id": "Q006",
+  "kind": "single",
+  "question": "CVE-2024-11186 的严重等级是什么？",
+  "gold": "MATCH (v:Vulnerability {id:'CVE-2024-11186'}) RETURN v.cvss_severity AS severity"
+ },
+ {
+  "id": "Q007",
+  "kind": "single",
+  "question": "CVE-2024-0158 影响了多少个产品？",
+  "gold": "MATCH (v:Vulnerability {id:'CVE-2024-0158'})-[:AFFECTS]->(p:Product) RETURN COUNT(p) AS product_count"
+ },
+ {
+  "id": "Q008",
+  "kind": "single",
+  "question": "CVE-2024-52541 影响了多少个产品？",
+  "gold": "MATCH (v:Vulnerability {id:'CVE-2024-52541'})-[:AFFECTS]->(p:Product) RETURN COUNT(p) AS product_count"
+ },
+ {
+  "id": "Q009",
+  "kind": "single",
+  "question": "CVE-2024-0158 的 CVSS 分数是多少？",
+  "gold": "MATCH (v:Vulnerability {id:'CVE-2024-0158'}) RETURN v.cvss_score AS cvss_score"
+ },
+ {
+  "id": "Q010",
+  "kind": "single",
+  "question": "CVE-2024-0193 的攻击向量是什么？",
+  "gold": "MATCH (v:Vulnerability {id:'CVE-2024-0193'}) RETURN v.attack_vector AS attack_vector"
+ },
+ {
+  "id": "Q011",
+  "kind": "single",
+  "question": "CVE-2024-0193 的攻击复杂度是什么？",
+  "gold": "MATCH (v:Vulnerability {id:'CVE-2024-0193'}) RETURN v.attack_complexity AS attack_complexity"
+ },
+ {
+  "id": "Q012",
+  "kind": "single",
+  "question": "CVE-2024-0193 的漏洞状态是什么？",
+  "gold": "MATCH (v:Vulnerability {id:'CVE-2024-0193'}) RETURN v.vuln_status AS vuln_status"
+ },
+ {
+  "id": "Q013",
+  "kind": "single",
+  "question": "CVE-2024-0193 的发布日期是什么？",
+  "gold": "MATCH (v:Vulnerability {id:'CVE-2024-0193'}) RETURN v.published AS published"
+ },
+ {
+  "id": "Q014",
+  "kind": "single",
+  "question": "CVE-2024-0193 关联了多少条参考链接？",
+  "gold": "MATCH (v:Vulnerability {id:'CVE-2024-0193'})-[:HAS_REFERENCE]->(r:Reference) RETURN COUNT(r) AS ref_count"
+ },
+ {
+  "id": "Q015",
+  "kind": "single",
+  "question": "CVE-2024-0193 的 CWE 名称是什么？",
+  "gold": "MATCH (v:Vulnerability {id:'CVE-2024-0193'})-[:HAS_WEAKNESS]->(w:Weakness) RETURN w.name AS cwe_name"
+ },
+ {
+  "id": "Q016",
+  "kind": "single",
+  "question": "CVE-2024-11186 关联了多少条参考链接？",
+  "gold": "MATCH (v:Vulnerability {id:'CVE-2024-11186'})-[:HAS_REFERENCE]->(r:Reference) RETURN COUNT(r) AS ref_count"
+ },
+ {
+  "id": "Q017",
+  "kind": "relation",
+  "question": "CVE-2024-0193 影响了哪些产品？（列出前 5 个）",
+  "gold": "MATCH (v:Vulnerability {id:'CVE-2024-0193'})-[:AFFECTS]->(p:Product) RETURN p.id AS product LIMIT 5"
+ },
+ {
+  "id": "Q018",
+  "kind": "relation",
+  "question": "CWE-79 的父类 CWE 是什么？",
+  "gold": "MATCH (w:Weakness {id:'CWE-79'})-[:CHILD_OF]->(p:Weakness) RETURN DISTINCT p.id AS parent_cwe"
+ },
+ {
+  "id": "Q019",
+  "kind": "relation",
+  "question": "CWE-89 的父类 CWE 是什么？",
+  "gold": "MATCH (w:Weakness {id:'CWE-89'})-[:CHILD_OF]->(p:Weakness) RETURN DISTINCT p.id AS parent_cwe"
+ },
+ {
+  "id": "Q020",
+  "kind": "relation",
+  "question": "CWE-416 的父类 CWE 是什么？",
+  "gold": "MATCH (w:Weakness {id:'CWE-416'})-[:CHILD_OF]->(p:Weakness) RETURN DISTINCT p.id AS parent_cwe"
+ },
+ {
+  "id": "Q021",
+  "kind": "relation",
+  "question": "CWE-79 的名称是什么？",
+  "gold": "MATCH (w:Weakness {id:'CWE-79'}) RETURN w.name AS cwe_name"
+ },
+ {
+  "id": "Q022",
+  "kind": "relation",
+  "question": "CWE-89 的名称是什么？",
+  "gold": "MATCH (w:Weakness {id:'CWE-89'}) RETURN w.name AS cwe_name"
+ },
+ {
+  "id": "Q023",
+  "kind": "relation",
+  "question": "CWE-79 有哪些直接子类？（列出前 5 个）",
+  "gold": "MATCH (c:Weakness)-[:CHILD_OF]->(w:Weakness {id:'CWE-79'}) RETURN c.id AS child_cwe LIMIT 5"
+ },
+ {
+  "id": "Q024",
+  "kind": "relation",
+  "question": "CWE-79 有多少个直接子类？",
+  "gold": "MATCH (c:Weakness)-[:CHILD_OF]->(w:Weakness {id:'CWE-79'}) RETURN COUNT(c) AS child_count"
+ },
+ {
+  "id": "Q025",
+  "kind": "relation",
+  "question": "CWE-74 有多少个直接子类？",
+  "gold": "MATCH (c:Weakness)-[:CHILD_OF]->(w:Weakness {id:'CWE-74'}) RETURN COUNT(c) AS child_count"
+ },
+ {
+  "id": "Q026",
+  "kind": "relation",
+  "question": "CVE-2024-0193 的参考链接分别来自哪些主机？（列出前 5 个）",
+  "gold": "MATCH (v:Vulnerability {id:'CVE-2024-0193'})-[:HAS_REFERENCE]->(r:Reference) RETURN r.host AS host LIMIT 5"
+ },
+ {
+  "id": "Q027",
+  "kind": "relation",
+  "question": "哪些产品的名称里包含 windows_10？（列出前 5 个）",
+  "gold": "MATCH (p:Product) WHERE p.name CONTAINS 'windows_10' RETURN p.id AS product LIMIT 5"
+ },
+ {
+  "id": "Q028",
+  "kind": "relation",
+  "question": "CVE-2024-0193 的描述的前半部分讲了什么？（返回描述）",
+  "gold": "MATCH (v:Vulnerability {id:'CVE-2024-0193'}) RETURN v.description AS description"
+ },
+ {
+  "id": "Q029",
+  "kind": "relation",
+  "question": "CWE-79 的父类 CWE 的名称是什么？",
+  "gold": "MATCH (w:Weakness {id:'CWE-79'})-[:CHILD_OF]->(p:Weakness) RETURN DISTINCT p.name AS parent_name"
+ },
+ {
+  "id": "Q030",
+  "kind": "relation",
+  "question": "CWE-79 的父类是哪个 CWE，名称是什么？",
+  "gold": "MATCH (w:Weakness {id:'CWE-79'})-[:CHILD_OF]->(p:Weakness) RETURN DISTINCT p.id AS parent_cwe, p.name AS parent_name"
+ },
+ {
+  "id": "Q031",
+  "kind": "aggregate",
+  "question": "一共有多少个漏洞（CVE）？",
+  "gold": "MATCH (v:Vulnerability) RETURN COUNT(v) AS cve_count"
+ },
+ {
+  "id": "Q032",
+  "kind": "aggregate",
+  "question": "一共有多少个厂商？",
+  "gold": "MATCH (v:Vendor) RETURN COUNT(v) AS vendor_count"
+ },
+ {
+  "id": "Q033",
+  "kind": "aggregate",
+  "question": "一共有多少个产品？",
+  "gold": "MATCH (v:Product) RETURN COUNT(v) AS product_count"
+ },
+ {
+  "id": "Q034",
+  "kind": "aggregate",
+  "question": "一共有多少个 CWE 弱点？",
+  "gold": "MATCH (v:Weakness) RETURN COUNT(v) AS cwe_count"
+ },
+ {
+  "id": "Q035",
+  "kind": "aggregate",
+  "question": "一共有多少个参考链接节点？",
+  "gold": "MATCH (v:Reference) RETURN COUNT(v) AS ref_count"
+ },
+ {
+  "id": "Q036",
+  "kind": "aggregate",
+  "question": "严重等级为 CRITICAL 的漏洞有多少个？",
+  "gold": "MATCH (v:Vulnerability) WHERE v.cvss_severity='CRITICAL' RETURN COUNT(v) AS cve_count"
+ },
+ {
+  "id": "Q037",
+  "kind": "aggregate",
+  "question": "严重等级为 HIGH 的漏洞有多少个？",
+  "gold": "MATCH (v:Vulnerability) WHERE v.cvss_severity='HIGH' RETURN COUNT(v) AS cve_count"
+ },
+ {
+  "id": "Q038",
+  "kind": "aggregate",
+  "question": "所有漏洞的平均 CVSS 分数是多少？",
+  "gold": "MATCH (v:Vulnerability) RETURN AVG(v.cvss_score) AS avg_score"
+ },
+ {
+  "id": "Q039",
+  "kind": "aggregate",
+  "question": "漏洞数量最多的前 5 个厂商是哪些？",
+  "gold": "MATCH (v:Vulnerability)-[:AFFECTS]->(p:Product)-[:BELONGS_TO]->(ven:Vendor) RETURN ven.id AS vendor, COUNT(DISTINCT v) AS cve_count ORDER BY cve_count DESC LIMIT 5"
+ },
+ {
+  "id": "Q040",
+  "kind": "aggregate",
+  "question": "漏洞数量最多的前 10 个厂商是哪些？",
+  "gold": "MATCH (v:Vulnerability)-[:AFFECTS]->(p:Product)-[:BELONGS_TO]->(ven:Vendor) RETURN ven.id AS vendor, COUNT(DISTINCT v) AS cve_count ORDER BY cve_count DESC LIMIT 10"
+ },
+ {
+  "id": "Q041",
+  "kind": "aggregate",
+  "question": "关联漏洞最多的前 5 个 CWE 是哪些？",
+  "gold": "MATCH (v:Vulnerability)-[:HAS_WEAKNESS]->(w:Weakness) RETURN w.id AS cwe, COUNT(v) AS cve_count ORDER BY cve_count DESC LIMIT 5"
+ },
+ {
+  "id": "Q042",
+  "kind": "aggregate",
+  "question": "哪个 CWE 关联的漏洞最多？",
+  "gold": "MATCH (v:Vulnerability)-[:HAS_WEAKNESS]->(w:Weakness) RETURN w.id AS cwe, COUNT(v) AS cve_count ORDER BY cve_count DESC LIMIT 1"
+ },
+ {
+  "id": "Q043",
+  "kind": "aggregate",
+  "question": "影响产品数量最多的前 5 个漏洞是哪些？",
+  "gold": "MATCH (v:Vulnerability) RETURN v.id AS cve, v.n_products AS product_count ORDER BY product_count DESC LIMIT 5"
+ },
+ {
+  "id": "Q044",
+  "kind": "aggregate",
+  "question": "CVSS 分数大于等于 9 的漏洞有多少个？",
+  "gold": "MATCH (v:Vulnerability) WHERE v.cvss_score >= 9 RETURN COUNT(v) AS cve_count"
+ },
+ {
+  "id": "Q045",
+  "kind": "aggregate",
+  "question": "每个严重等级分别有多少个漏洞？",
+  "gold": "MATCH (v:Vulnerability) RETURN v.cvss_severity AS severity, COUNT(v) AS cve_count ORDER BY cve_count DESC"
+ },
+ {
+  "id": "Q046",
+  "kind": "aggregate",
+  "question": "攻击向量为 NETWORK 的漏洞有多少个？",
+  "gold": "MATCH (v:Vulnerability) WHERE v.attack_vector='NETWORK' RETURN COUNT(v) AS cve_count"
+ },
+ {
+  "id": "Q047",
+  "kind": "multihop",
+  "question": "微软（microsoft）有多少个 CRITICAL 级别的漏洞？",
+  "gold": "MATCH (p:Product)-[:BELONGS_TO]->(ven:Vendor {id:'microsoft'}), (v:Vulnerability)-[:AFFECTS]->(p) WHERE v.cvss_severity='CRITICAL' RETURN COUNT(DISTINCT v) AS cve_count"
+ },
+ {
+  "id": "Q048",
+  "kind": "multihop",
+  "question": "linux 厂商的漏洞有多少个？",
+  "gold": "MATCH (p:Product)-[:BELONGS_TO]->(ven:Vendor {id:'linux'}), (v:Vulnerability)-[:AFFECTS]->(p) RETURN COUNT(DISTINCT v) AS cve_count"
+ },
+ {
+  "id": "Q049",
+  "kind": "multihop",
+  "question": "哪个厂商的 CRITICAL 漏洞最多？",
+  "gold": "MATCH (v:Vulnerability)-[:AFFECTS]->(p:Product)-[:BELONGS_TO]->(ven:Vendor) WHERE v.cvss_severity='CRITICAL' RETURN ven.id AS vendor, COUNT(DISTINCT v) AS critical_count ORDER BY critical_count DESC LIMIT 1"
+ },
+ {
+  "id": "Q050",
+  "kind": "multihop",
+  "question": "哪些厂商的漏洞关联了 CWE-79？（列出前 10 个厂商）",
+  "gold": "MATCH (w:Weakness {id:'CWE-79'})<-[:HAS_WEAKNESS]-(v:Vulnerability)-[:AFFECTS]->(p:Product)-[:BELONGS_TO]->(ven:Vendor) RETURN ven.id AS vendor, COUNT(DISTINCT v) AS cve_count ORDER BY cve_count DESC LIMIT 10"
+ },
+ {
+  "id": "Q051",
+  "kind": "multihop",
+  "question": "CVE-2024-0158 影响了哪些厂商的产品？（列出前 5 个厂商）",
+  "gold": "MATCH (v:Vulnerability {id:'CVE-2024-0158'})-[:AFFECTS]->(p:Product)-[:BELONGS_TO]->(ven:Vendor) RETURN DISTINCT ven.id AS vendor LIMIT 5"
+ },
+ {
+  "id": "Q052",
+  "kind": "multihop",
+  "question": "CVE-2024-0158 影响了多少家厂商？",
+  "gold": "MATCH (v:Vulnerability {id:'CVE-2024-0158'})-[:AFFECTS]->(p:Product)-[:BELONGS_TO]->(ven:Vendor) RETURN COUNT(DISTINCT ven) AS vendor_count"
+ },
+ {
+  "id": "Q053",
+  "kind": "multihop",
+  "question": "microsoft 的产品中，受影响漏洞 CVSS 分数最高的是哪个漏洞？",
+  "gold": "MATCH (v:Vulnerability)-[:AFFECTS]->(p:Product)-[:BELONGS_TO]->(ven:Vendor {id:'microsoft'}) RETURN v.id AS cve, v.cvss_score AS score ORDER BY score DESC LIMIT 1"
+ },
+ {
+  "id": "Q054",
+  "kind": "multihop",
+  "question": "同时关联了 CWE-79 和 CWE-89 的漏洞有多少个？",
+  "gold": "MATCH (w:Weakness {id:'CWE-79'})<-[:HAS_WEAKNESS]-(v:Vulnerability)-[:HAS_WEAKNESS]->(w2:Weakness {id:'CWE-89'}) RETURN COUNT(DISTINCT v) AS cve_count"
+ },
+ {
+  "id": "Q055",
+  "kind": "multihop",
+  "question": "父类是 CWE-74 的 CWE 一共有多少个？",
+  "gold": "MATCH (w:Weakness)-[:CHILD_OF]->(p:Weakness {id:'CWE-74'}) RETURN COUNT(DISTINCT w) AS cwe_count"
+ },
+ {
+  "id": "Q056",
+  "kind": "multihop",
+  "question": "影响产品数量超过 100 的漏洞有多少个？",
+  "gold": "MATCH (v:Vulnerability) WHERE v.n_products > 100 RETURN COUNT(v) AS cve_count"
+ },
+ {
+  "id": "Q057",
+  "kind": "multihop",
+  "question": "linux 厂商产品中严重等级为 CRITICAL 的漏洞有多少个？",
+  "gold": "MATCH (v:Vulnerability)-[:AFFECTS]->(p:Product)-[:BELONGS_TO]->(ven:Vendor {id:'linux'}) WHERE v.cvss_severity='CRITICAL' RETURN COUNT(DISTINCT v) AS cve_count"
+ },
+ {
+  "id": "Q058",
+  "kind": "multihop",
+  "question": "哪些厂商的产品同时受 CVE-2024-0158 和 CVE-2024-52541 影响？（列出厂商）",
+  "gold": "MATCH (v:Vulnerability {id:'CVE-2024-0158'})-[:AFFECTS]->(p:Product)-[:BELONGS_TO]->(ven:Vendor), (v2:Vulnerability {id:'CVE-2024-52541'})-[:AFFECTS]->(p2:Product)-[:BELONGS_TO]->(ven) RETURN DISTINCT ven.id AS vendor LIMIT 5"
+ },
+ {
+  "id": "Q059",
+  "kind": "multihop",
+  "question": "参考链接数量最多的 5 个漏洞是哪些？",
+  "gold": "MATCH (v:Vulnerability) RETURN v.id AS cve, v.n_references AS ref_count ORDER BY ref_count DESC LIMIT 5"
+ },
+ {
+  "id": "Q060",
+  "kind": "multihop",
+  "question": "哪些厂商的 CVSS 分数 >= 9 的漏洞数量最多？（前 5 个）",
+  "gold": "MATCH (v:Vulnerability)-[:AFFECTS]->(p:Product)-[:BELONGS_TO]->(ven:Vendor) WHERE v.cvss_score >= 9 RETURN ven.id AS vendor, COUNT(DISTINCT v) AS cve_count ORDER BY cve_count DESC LIMIT 5"
+ }
+]

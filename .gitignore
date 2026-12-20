@@ -1,0 +1,16 @@
+# 密钥与本地配置
+.env
+.env.local
+*.key
+
+# 运行产物
+runtime/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.log
+
+# 大数据（在 作业4数据集 目录，不随仓库提交）
+data/raw/
+data/processed/

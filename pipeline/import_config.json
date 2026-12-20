@@ -1,0 +1,429 @@
+{
+  "schema": [
+    {
+      "label": "Vulnerability",
+      "type": "VERTEX",
+      "properties": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "optional": false
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "optional": true
+        },
+        {
+          "name": "published",
+          "type": "STRING",
+          "optional": true
+        },
+        {
+          "name": "last_modified",
+          "type": "STRING",
+          "optional": true
+        },
+        {
+          "name": "vuln_status",
+          "type": "STRING",
+          "optional": true
+        },
+        {
+          "name": "cvss_version",
+          "type": "STRING",
+          "optional": true
+        },
+        {
+          "name": "cvss_score",
+          "type": "DOUBLE",
+          "optional": true
+        },
+        {
+          "name": "cvss_severity",
+          "type": "STRING",
+          "optional": true
+        },
+        {
+          "name": "cvss_vector",
+          "type": "STRING",
+          "optional": true
+        },
+        {
+          "name": "attack_vector",
+          "type": "STRING",
+          "optional": true
+        },
+        {
+          "name": "attack_complexity",
+          "type": "STRING",
+          "optional": true
+        },
+        {
+          "name": "privileges_required",
+          "type": "STRING",
+          "optional": true
+        },
+        {
+          "name": "user_interaction",
+          "type": "STRING",
+          "optional": true
+        },
+        {
+          "name": "confidentiality_impact",
+          "type": "STRING",
+          "optional": true
+        },
+        {
+          "name": "integrity_impact",
+          "type": "STRING",
+          "optional": true
+        },
+        {
+          "name": "availability_impact",
+          "type": "STRING",
+          "optional": true
+        },
+        {
+          "name": "scope",
+          "type": "STRING",
+          "optional": true
+        },
+        {
+          "name": "n_products",
+          "type": "INT32",
+          "optional": true
+        },
+        {
+          "name": "n_weaknesses",
+          "type": "INT32",
+          "optional": true
+        },
+        {
+          "name": "n_references",
+          "type": "INT32",
+          "optional": true
+        }
+      ],
+      "primary": "id"
+    },
+    {
+      "label": "Vendor",
+      "type": "VERTEX",
+      "properties": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "optional": false
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "optional": true
+        }
+      ],
+      "primary": "id"
+    },
+    {
+      "label": "Product",
+      "type": "VERTEX",
+      "properties": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "optional": false
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "optional": true
+        },
+        {
+          "name": "vendor",
+          "type": "STRING",
+          "optional": true
+        }
+      ],
+      "primary": "id"
+    },
+    {
+      "label": "Weakness",
+      "type": "VERTEX",
+      "properties": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "optional": false
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "optional": true
+        },
+        {
+          "name": "abstraction",
+          "type": "STRING",
+          "optional": true
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "optional": true
+        }
+      ],
+      "primary": "id"
+    },
+    {
+      "label": "Reference",
+      "type": "VERTEX",
+      "properties": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "optional": false
+        },
+        {
+          "name": "host",
+          "type": "STRING",
+          "optional": true
+        },
+        {
+          "name": "is_patch",
+          "type": "INT32",
+          "optional": true
+        }
+      ],
+      "primary": "id"
+    },
+    {
+      "label": "AFFECTS",
+      "type": "EDGE",
+      "constraints": [
+        [
+          "Vulnerability",
+          "Product"
+        ]
+      ],
+      "properties": [
+        {
+          "name": "version",
+          "type": "STRING",
+          "optional": true
+        },
+        {
+          "name": "part",
+          "type": "STRING",
+          "optional": true
+        },
+        {
+          "name": "start_incl",
+          "type": "STRING",
+          "optional": true
+        },
+        {
+          "name": "start_excl",
+          "type": "STRING",
+          "optional": true
+        },
+        {
+          "name": "end_incl",
+          "type": "STRING",
+          "optional": true
+        },
+        {
+          "name": "end_excl",
+          "type": "STRING",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "label": "HAS_WEAKNESS",
+      "type": "EDGE",
+      "constraints": [
+        [
+          "Vulnerability",
+          "Weakness"
+        ]
+      ]
+    },
+    {
+      "label": "HAS_REFERENCE",
+      "type": "EDGE",
+      "constraints": [
+        [
+          "Vulnerability",
+          "Reference"
+        ]
+      ],
+      "properties": [
+        {
+          "name": "tags",
+          "type": "STRING",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "label": "BELONGS_TO",
+      "type": "EDGE",
+      "constraints": [
+        [
+          "Product",
+          "Vendor"
+        ]
+      ]
+    },
+    {
+      "label": "CHILD_OF",
+      "type": "EDGE",
+      "constraints": [
+        [
+          "Weakness",
+          "Weakness"
+        ]
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "/mnt/d/dsh/workplace/专业综合实践作业/作业4数据集/processed/vulnerability.csv",
+      "header": 1,
+      "format": "CSV",
+      "label": "Vulnerability",
+      "columns": [
+        "id",
+        "description",
+        "published",
+        "last_modified",
+        "vuln_status",
+        "cvss_version",
+        "cvss_score",
+        "cvss_severity",
+        "cvss_vector",
+        "attack_vector",
+        "attack_complexity",
+        "privileges_required",
+        "user_interaction",
+        "confidentiality_impact",
+        "integrity_impact",
+        "availability_impact",
+        "scope",
+        "n_products",
+        "n_weaknesses",
+        "n_references"
+      ]
+    },
+    {
+      "path": "/mnt/d/dsh/workplace/专业综合实践作业/作业4数据集/processed/vendor.csv",
+      "header": 1,
+      "format": "CSV",
+      "label": "Vendor",
+      "columns": [
+        "id",
+        "name"
+      ]
+    },
+    {
+      "path": "/mnt/d/dsh/workplace/专业综合实践作业/作业4数据集/processed/product.csv",
+      "header": 1,
+      "format": "CSV",
+      "label": "Product",
+      "columns": [
+        "id",
+        "name",
+        "vendor"
+      ]
+    },
+    {
+      "path": "/mnt/d/dsh/workplace/专业综合实践作业/作业4数据集/processed/weakness.csv",
+      "header": 1,
+      "format": "CSV",
+      "label": "Weakness",
+      "columns": [
+        "id",
+        "name",
+        "abstraction",
+        "description"
+      ]
+    },
+    {
+      "path": "/mnt/d/dsh/workplace/专业综合实践作业/作业4数据集/processed/reference.csv",
+      "header": 1,
+      "format": "CSV",
+      "label": "Reference",
+      "columns": [
+        "id",
+        "host",
+        "is_patch"
+      ]
+    },
+    {
+      "path": "/mnt/d/dsh/workplace/专业综合实践作业/作业4数据集/processed/affects.csv",
+      "header": 1,
+      "format": "CSV",
+      "label": "AFFECTS",
+      "SRC_ID": "Vulnerability",
+      "DST_ID": "Product",
+      "columns": [
+        "SRC_ID",
+        "DST_ID",
+        "version",
+        "part",
+        "start_incl",
+        "start_excl",
+        "end_incl",
+        "end_excl"
+      ]
+    },
+    {
+      "path": "/mnt/d/dsh/workplace/专业综合实践作业/作业4数据集/processed/has_weakness.csv",
+      "header": 1,
+      "format": "CSV",
+      "label": "HAS_WEAKNESS",
+      "SRC_ID": "Vulnerability",
+      "DST_ID": "Weakness",
+      "columns": [
+        "SRC_ID",
+        "DST_ID"
+      ]
+    },
+    {
+      "path": "/mnt/d/dsh/workplace/专业综合实践作业/作业4数据集/processed/has_reference.csv",
+      "header": 1,
+      "format": "CSV",
+      "label": "HAS_REFERENCE",
+      "SRC_ID": "Vulnerability",
+      "DST_ID": "Reference",
+      "columns": [
+        "SRC_ID",
+        "DST_ID",
+        "tags"
+      ]
+    },
+    {
+      "path": "/mnt/d/dsh/workplace/专业综合实践作业/作业4数据集/processed/belongs_to.csv",
+      "header": 1,
+      "format": "CSV",
+      "label": "BELONGS_TO",
+      "SRC_ID": "Product",
+      "DST_ID": "Vendor",
+      "columns": [
+        "SRC_ID",
+        "DST_ID"
+      ]
+    },
+    {
+      "path": "/mnt/d/dsh/workplace/专业综合实践作业/作业4数据集/processed/cwe_child_of.csv",
+      "header": 1,
+      "format": "CSV",
+      "label": "CHILD_OF",
+      "SRC_ID": "Weakness",
+      "DST_ID": "Weakness",
+      "columns": [
+        "SRC_ID",
+        "DST_ID"
+      ]
+    }
+  ]
+}

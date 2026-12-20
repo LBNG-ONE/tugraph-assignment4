@@ -1,0 +1,28 @@
+{
+  "total": 60,
+  "exact_match": 45,
+  "exec_accuracy": 75.0,
+  "by_kind": {
+    "single": {
+      "hit": 14,
+      "n": 16,
+      "acc": 87.5
+    },
+    "relation": {
+      "hit": 5,
+      "n": 14,
+      "acc": 35.71
+    },
+    "aggregate": {
+      "hit": 14,
+      "n": 16,
+      "acc": 87.5
+    },
+    "multihop": {
+      "hit": 12,
+      "n": 14,
+      "acc": 85.71
+    }
+  },
+  "elapsed_sec": 143.8
+}
